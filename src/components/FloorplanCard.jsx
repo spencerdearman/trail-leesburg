@@ -13,6 +13,7 @@ const FloorplanCard = ({ plan, onClick }) => {
            <img 
              src={plan.image} 
              alt={plan.name} 
+             loading="lazy"
              className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500 relative z-0" 
            />
         ) : (

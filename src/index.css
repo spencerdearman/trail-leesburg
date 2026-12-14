@@ -10,15 +10,33 @@
 }
 
 @layer base {
-  body {
-    @apply font-sans bg-linen text-charcoal antialiased m-0 min-h-screen overflow-x-hidden;
+  html {
+    scroll-behavior: smooth;
+    background-color: #f4f1eb;
   }
-  
+
+  body {
+    @apply font-sans bg-linen text-charcoal antialiased m-0 min-h-screen;
+    overflow-x: clip;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif text-charcoal;
   }
-  
+
   a {
     @apply transition-colors duration-200;
   }
+}
+
+/* Native <dialog> modal scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(25, 28, 29, 0.82);
+  backdrop-filter: blur(8px);
 }
